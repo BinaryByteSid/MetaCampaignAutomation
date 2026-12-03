@@ -1,0 +1,23 @@
+# clasp (contains your script ID; credentials live in ~/.clasprc.json)
+.clasp.json
+.clasprc.json
+
+# Never commit secrets
+*.env
+.env*
+secrets*.json
+token*.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+
+# Office lock files
+~$*.xlsx

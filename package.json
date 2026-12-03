@@ -1,0 +1,16 @@
+{
+  "name": "meta-campaign-automation",
+  "version": "1.0.0",
+  "description": "Launch Meta (Facebook/Instagram) ad campaigns from Google Sheets with Google Apps Script and the Meta Marketing API.",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "node tools/check-syntax.js",
+    "bundle": "node tools/bundle.js",
+    "build:sample": "node tools/export-sample.js && python tools/build_sample_xlsx.py",
+    "push": "clasp push",
+    "open": "clasp open"
+  }
+}

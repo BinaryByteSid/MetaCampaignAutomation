@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body { font-family: Roboto, Arial, sans-serif; font-size: 13px; color: #1f2937; margin: 0; padding: 16px 18px; }
+    h2 { font-size: 15px; color: #0b1f4d; margin: 0 0 4px; }
+    p.hint { color: #546e7a; margin: 0 0 12px; font-size: 12px; }
+    fieldset { border: 1px solid #d6deeb; border-radius: 6px; margin: 0 0 12px; padding: 10px 12px; }
+    legend { color: #0b1f4d; font-weight: bold; padding: 0 4px; }
+    label { display: block; font-weight: 500; margin: 8px 0 3px; }
+    input[type=text], input[type=password] { width: 100%; box-sizing: border-box; padding: 7px 8px; border: 1px solid #b8c4d6; border-radius: 4px; font-size: 13px; }
+    .row { display: flex; gap: 10px; } .row > div { flex: 1; }
+    .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 8px; margin-left: 6px; }
+    .ok { background: #c8e6c9; color: #1b5e20; } .no { background: #f8d0d0; color: #8b0000; }
+    .check { font-weight: normal; display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    button { padding: 8px 16px; border-radius: 4px; border: 0; cursor: pointer; font-size: 13px; }
+    .primary { background: #0b1f4d; color: #fff; } .secondary { background: #e8eef9; color: #0b1f4d; }
+    #msg { margin-top: 10px; white-space: pre-wrap; font-size: 12px; }
+    .err { color: #b00020; } .good { color: #1b5e20; }
+  </style>
+</head>
+<body>
+  <h2>Meta API credentials</h2>
+  <p class="hint">The token is stored in your private Apps Script User Properties. It is never shown again, written to the sheet, or logged. Leave a secret field blank to keep the saved value.</p>
+
+  <fieldset>
+    <legend>Authentication</legend>
+    <label>Access token <span id="tokenBadge" class="badge"></span></label>
+    <input type="password" id="token" autocomplete="off" placeholder="Paste a System User or user access token with ads_management">
+    <label class="check"><input type="checkbox" id="clearToken"> Remove the saved token</label>
+    <div class="row">
+      <div>
+        <label>App ID (optional)</label>
+        <input type="text" id="appId" placeholder="e.g. 123456789012345">
+      </div>
+      <div>
+        <label>App secret (optional) <span id="secretBadge" class="badge"></span></label>
+        <input type="password" id="appSecret" autocomplete="off" placeholder="Enables appsecret_proof">
+        <label class="check"><input type="checkbox" id="clearAppSecret"> Remove saved secret</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Ad account</legend>
+    <div class="row">
+      <div>
+        <label>Ad Account ID *</label>
+        <input type="text" id="adAccountId" placeholder="act_1234567890 or 1234567890">
+      </div>
+      <div>
+        <label>Marketing API version</label>
+        <input type="text" id="version" placeholder="v27.0">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Defaults used when a row leaves the cell blank</legend>
+    <div class="row">
+      <div><label>Facebook Page ID</label><input type="text" id="defaultPageId"></div>
+      <div><label>Instagram account ID</label><input type="text" id="defaultInstagramId"></div>
+      <div><label>Pixel ID</label><input type="text" id="defaultPixelId"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="strictInterests"> Strict interest matching (fail unless Meta returns an exact name match)</label>
+  </fieldset>
+
+  <div class="actions">
+    <button class="secondary" onclick="google.script.host.close()">Close</button>
+    <button class="primary" id="saveBtn" onclick="save()">Save</button>
+  </div>
+  <div id="msg"></div>
+
+  <script>
+    function el(id) { return document.getElementById(id); }
+    function badge(node, on) { node.textContent = on ? 'saved' : 'not set'; node.className = 'badge ' + (on ? 'ok' : 'no'); }
+    function fill(s) {
+      badge(el('tokenBadge'), s.hasToken); badge(el('secretBadge'), s.hasAppSecret);
+      el('adAccountId').value = s.adAccountId ? 'act_' + s.adAccountId : '';
+      el('version').value = s.version || s.defaultVersion;
+      el('appId').value = s.appId || '';
+      el('defaultPageId').value = s.defaultPageId || '';
+      el('defaultInstagramId').value = s.defaultInstagramId || '';
+      el('defaultPixelId').value = s.defaultPixelId || '';
+      el('strictInterests').checked = !!s.strictInterests;
+      el('token').value = ''; el('appSecret').value = '';
+      el('clearToken').checked = false; el('clearAppSecret').checked = false;
+    }
+    function save() {
+      el('saveBtn').disabled = true;
+      el('msg').className = ''; el('msg').textContent = 'Saving…';
+      var form = {
+        token: el('token').value, appSecret: el('appSecret').value,
+        clearToken: el('clearToken').checked, clearAppSecret: el('clearAppSecret').checked,
+        adAccountId: el('adAccountId').value, version: el('version').value, appId: el('appId').value,
+        defaultPageId: el('defaultPageId').value, defaultInstagramId: el('defaultInstagramId').value,
+        defaultPixelId: el('defaultPixelId').value, strictInterests: el('strictInterests').checked
+      };
+      google.script.run
+        .withSuccessHandler(function (res) {
+          el('saveBtn').disabled = false;
+          if (res.ok) { fill(res.status); el('msg').className = 'good'; el('msg').textContent = 'Saved. Run "Test Meta API Connection" to verify.'; }
+          else { el('msg').className = 'err'; el('msg').textContent = res.errors.join('\n'); }
+        })
+        .withFailureHandler(function (e) { el('saveBtn').disabled = false; el('msg').className = 'err'; el('msg').textContent = e.message; })
+        .saveCredentialsFromDialog(form);
+    }
+    google.script.run.withSuccessHandler(fill).getCredentialStatusForDialog();
+  </script>
+</body>
+</html>

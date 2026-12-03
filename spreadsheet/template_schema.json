@@ -1,0 +1,904 @@
+{
+  "columns": [
+    {
+      "key": "campaign_name",
+      "header": "Campaign Name",
+      "level": "campaign",
+      "type": "text",
+      "width": 220,
+      "note": "Required. Rows with the same Campaign Name are grouped into ONE Meta campaign."
+    },
+    {
+      "key": "objective",
+      "header": "Campaign Objective",
+      "level": "campaign",
+      "type": "text",
+      "options": [
+        "OUTCOME_SALES",
+        "OUTCOME_TRAFFIC",
+        "OUTCOME_AWARENESS",
+        "OUTCOME_ENGAGEMENT",
+        "OUTCOME_LEADS",
+        "OUTCOME_APP_PROMOTION"
+      ],
+      "width": 190,
+      "note": "Required. Meta outcome-based (ODAX) objective."
+    },
+    {
+      "key": "special_ad_categories",
+      "header": "Special Ad Category",
+      "level": "campaign",
+      "type": "text",
+      "options": [
+        "NONE",
+        "FINANCIAL_PRODUCTS_SERVICES",
+        "EMPLOYMENT",
+        "HOUSING",
+        "ISSUES_ELECTIONS_POLITICS"
+      ],
+      "def": "NONE",
+      "width": 170,
+      "note": "NONE for normal ads. Credit / employment / housing / political ads must declare a category (Meta policy)."
+    },
+    {
+      "key": "special_ad_country",
+      "header": "Special Ad Country",
+      "level": "campaign",
+      "type": "text",
+      "width": 140,
+      "note": "Only when a Special Ad Category is set: comma-separated 2-letter country codes, e.g. IN"
+    },
+    {
+      "key": "buying_type",
+      "header": "Buying Type",
+      "level": "campaign",
+      "type": "text",
+      "options": [
+        "AUCTION"
+      ],
+      "def": "AUCTION",
+      "width": 110,
+      "note": "AUCTION (Reach & Frequency reservations are not supported by this template)."
+    },
+    {
+      "key": "campaign_status",
+      "header": "Campaign Status",
+      "level": "campaign",
+      "type": "text",
+      "options": [
+        "PAUSED",
+        "ACTIVE"
+      ],
+      "def": "PAUSED",
+      "width": 130,
+      "note": "Status the campaign is CREATED with. Default PAUSED (no spend). ACTIVE needs an extra confirmation at launch."
+    },
+    {
+      "key": "campaign_budget_type",
+      "header": "Campaign Budget Type",
+      "level": "campaign",
+      "type": "text",
+      "options": [
+        "NONE",
+        "DAILY",
+        "LIFETIME"
+      ],
+      "def": "NONE",
+      "width": 170,
+      "note": "NONE = budgets are set on each ad set (columns \"Ad Set Daily/Lifetime Budget\").\nDAILY / LIFETIME = Advantage campaign budget (CBO): fill the campaign budget and leave ad set budgets blank."
+    },
+    {
+      "key": "campaign_daily_budget",
+      "header": "Campaign Daily Budget",
+      "level": "campaign",
+      "type": "number",
+      "width": 160,
+      "note": "In the ad account currency, major units (e.g. 1000 = ₹1,000). Only when Campaign Budget Type = DAILY."
+    },
+    {
+      "key": "campaign_lifetime_budget",
+      "header": "Campaign Lifetime Budget",
+      "level": "campaign",
+      "type": "number",
+      "width": 180,
+      "note": "Major units. Only when Campaign Budget Type = LIFETIME (ad sets then need an End Date)."
+    },
+    {
+      "key": "bid_strategy",
+      "header": "Bid Strategy",
+      "level": "campaign",
+      "type": "text",
+      "options": [
+        "LOWEST_COST_WITHOUT_CAP",
+        "COST_CAP",
+        "LOWEST_COST_WITH_BID_CAP"
+      ],
+      "def": "LOWEST_COST_WITHOUT_CAP",
+      "width": 210,
+      "note": "Applied to the campaign when it has a campaign budget, otherwise to each ad set.\nCOST_CAP / LOWEST_COST_WITH_BID_CAP need \"Bid Amount\"."
+    },
+    {
+      "key": "adset_name",
+      "header": "Ad Set Name",
+      "level": "adset",
+      "type": "text",
+      "width": 200,
+      "note": "Required. Rows with the same Campaign Name + Ad Set Name are grouped into ONE ad set."
+    },
+    {
+      "key": "adset_status",
+      "header": "Ad Set Status",
+      "level": "adset",
+      "type": "text",
+      "options": [
+        "PAUSED",
+        "ACTIVE"
+      ],
+      "def": "PAUSED",
+      "width": 120
+    },
+    {
+      "key": "adset_budget_type",
+      "header": "Ad Set Budget Type",
+      "level": "adset",
+      "type": "text",
+      "options": [
+        "DAILY",
+        "LIFETIME"
+      ],
+      "width": 150,
+      "note": "Required when Campaign Budget Type = NONE. Leave blank when the campaign has its own budget."
+    },
+    {
+      "key": "adset_daily_budget",
+      "header": "Ad Set Daily Budget",
+      "level": "adset",
+      "type": "number",
+      "width": 150,
+      "note": "Major units of the ad account currency (e.g. 500 = ₹500). Meta enforces a per-currency minimum."
+    },
+    {
+      "key": "adset_lifetime_budget",
+      "header": "Ad Set Lifetime Budget",
+      "level": "adset",
+      "type": "number",
+      "width": 170,
+      "note": "Major units. Requires an End Date."
+    },
+    {
+      "key": "bid_amount",
+      "header": "Bid Amount",
+      "level": "adset",
+      "type": "number",
+      "width": 110,
+      "note": "Major units. Required only for COST_CAP and LOWEST_COST_WITH_BID_CAP."
+    },
+    {
+      "key": "optimization_goal",
+      "header": "Optimization Goal",
+      "level": "adset",
+      "type": "text",
+      "options": [
+        "LINK_CLICKS",
+        "LANDING_PAGE_VIEWS",
+        "OFFSITE_CONVERSIONS",
+        "VALUE",
+        "REACH",
+        "IMPRESSIONS",
+        "AD_RECALL_LIFT",
+        "THRUPLAY",
+        "POST_ENGAGEMENT"
+      ],
+      "width": 180,
+      "note": "Must suit the objective, e.g. TRAFFIC → LINK_CLICKS / LANDING_PAGE_VIEWS; SALES → OFFSITE_CONVERSIONS (needs Pixel ID); AWARENESS → REACH."
+    },
+    {
+      "key": "billing_event",
+      "header": "Billing Event",
+      "level": "adset",
+      "type": "text",
+      "options": [
+        "IMPRESSIONS",
+        "LINK_CLICKS",
+        "THRUPLAY"
+      ],
+      "def": "IMPRESSIONS",
+      "width": 130,
+      "note": "IMPRESSIONS works with every goal. LINK_CLICKS only with LINK_CLICKS; THRUPLAY only with THRUPLAY."
+    },
+    {
+      "key": "pixel_id",
+      "header": "Pixel ID",
+      "level": "adset",
+      "type": "id",
+      "width": 150,
+      "note": "Meta Pixel / dataset ID. Required for OFFSITE_CONVERSIONS and VALUE goals. Falls back to the default Pixel ID from \"Configure API Credentials\"."
+    },
+    {
+      "key": "conversion_event",
+      "header": "Conversion Event",
+      "level": "adset",
+      "type": "text",
+      "options": [
+        "PURCHASE",
+        "ADD_TO_CART",
+        "INITIATED_CHECKOUT",
+        "ADD_PAYMENT_INFO",
+        "LEAD",
+        "COMPLETE_REGISTRATION",
+        "CONTENT_VIEW",
+        "SEARCH",
+        "SUBSCRIBE",
+        "START_TRIAL",
+        "CONTACT"
+      ],
+      "width": 160,
+      "note": "Pixel event to optimise for (e.g. PURCHASE). Required with a Pixel ID."
+    },
+    {
+      "key": "start_date",
+      "header": "Start Date",
+      "level": "adset",
+      "type": "date",
+      "width": 140,
+      "note": "Date or date-time (spreadsheet time zone). Must be in the future."
+    },
+    {
+      "key": "end_date",
+      "header": "End Date",
+      "level": "adset",
+      "type": "date",
+      "width": 140,
+      "note": "Optional for daily budgets, required for lifetime budgets. A date without time means end of that day."
+    },
+    {
+      "key": "age_min",
+      "header": "Age Min",
+      "level": "adset",
+      "type": "number",
+      "def": 18,
+      "width": 80,
+      "note": "13–65 (18+ for special ad categories)."
+    },
+    {
+      "key": "age_max",
+      "header": "Age Max",
+      "level": "adset",
+      "type": "number",
+      "def": 65,
+      "width": 80,
+      "note": "13–65. 65 means 65+."
+    },
+    {
+      "key": "gender",
+      "header": "Gender",
+      "level": "adset",
+      "type": "text",
+      "options": [
+        "ALL",
+        "MALE",
+        "FEMALE"
+      ],
+      "def": "ALL",
+      "width": 90
+    },
+    {
+      "key": "locations",
+      "header": "Locations",
+      "level": "adset",
+      "type": "text",
+      "width": 220,
+      "note": "Separate entries with \";\"\n• IN  (2-letter country code)\n• city:Mumbai, IN\n• region:Maharashtra, IN\n• city:New Delhi, IN (also matches Meta areas such as New Delhi)\n• neighborhood:Bandra, IN\n• city_key:2295424  /  region_key:1734  /  medium_geo_area_key:2727942 (Meta keys)\nNames are resolved with Meta's targeting search. Use menu → Look Up Targeting to preview."
+    },
+    {
+      "key": "interests",
+      "header": "Interests",
+      "level": "adset",
+      "type": "text",
+      "width": 220,
+      "note": "Optional. Pick an interest group from the dropdown: groups and their interests are defined on the \"Interest Groups\" sheet. You can also type interest names or Meta interest IDs (e.g. 6003107902433), or several group names, separated by \";\". Names are resolved with Meta's interest search (exact match preferred). Preview with menu → Look Up Targeting."
+    },
+    {
+      "key": "placements",
+      "header": "Placements",
+      "level": "adset",
+      "type": "text",
+      "def": "AUTOMATIC",
+      "width": 220,
+      "note": "AUTOMATIC (Advantage+ placements) or a comma list of: facebook_feed, facebook_stories, facebook_reels, facebook_marketplace, facebook_video_feeds, facebook_right_column, facebook_search, instagram_feed, instagram_stories, instagram_reels, instagram_explore, audience_network, messenger_stories"
+    },
+    {
+      "key": "advantage_audience",
+      "header": "Advantage+ Audience",
+      "level": "adset",
+      "type": "text",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "def": "OFF",
+      "width": 150,
+      "note": "OFF = use the age/gender/interest targeting exactly. ON = let Meta expand beyond it (targeting_automation.advantage_audience = 1)."
+    },
+    {
+      "key": "ad_name",
+      "header": "Ad Name",
+      "level": "ad",
+      "type": "text",
+      "width": 220,
+      "note": "Required. One row = one ad."
+    },
+    {
+      "key": "ad_status",
+      "header": "Ad Status",
+      "level": "ad",
+      "type": "text",
+      "options": [
+        "PAUSED",
+        "ACTIVE"
+      ],
+      "def": "PAUSED",
+      "width": 100
+    },
+    {
+      "key": "creative_type",
+      "header": "Creative Type",
+      "level": "ad",
+      "type": "text",
+      "options": [
+        "IMAGE",
+        "VIDEO"
+      ],
+      "width": 120
+    },
+    {
+      "key": "image_url",
+      "header": "Image URL",
+      "level": "ad",
+      "type": "text",
+      "width": 240,
+      "note": "IMAGE ads: public https URL of a JPG/PNG. It is downloaded and uploaded to the ad account (adimages)."
+    },
+    {
+      "key": "video_url",
+      "header": "Video URL",
+      "level": "ad",
+      "type": "text",
+      "width": 240,
+      "note": "VIDEO ads: public https URL of an MP4/MOV. Meta downloads it (advideos, file_url) and processes it before the ad is created."
+    },
+    {
+      "key": "video_thumbnail_url",
+      "header": "Video Thumbnail URL",
+      "level": "ad",
+      "type": "text",
+      "width": 200,
+      "note": "Optional for VIDEO ads. If blank, Meta's preferred auto-generated thumbnail is used."
+    },
+    {
+      "key": "primary_text",
+      "header": "Primary Text",
+      "level": "ad",
+      "type": "text",
+      "width": 300,
+      "note": "Required. Main ad copy."
+    },
+    {
+      "key": "headline",
+      "header": "Headline",
+      "level": "ad",
+      "type": "text",
+      "width": 220,
+      "note": "Required (max ~255 chars; ~40 shows fully)."
+    },
+    {
+      "key": "description",
+      "header": "Description",
+      "level": "ad",
+      "type": "text",
+      "width": 220,
+      "note": "Optional link description."
+    },
+    {
+      "key": "cta_type",
+      "header": "CTA Type",
+      "level": "ad",
+      "type": "text",
+      "options": [
+        "SHOP_NOW",
+        "LEARN_MORE",
+        "SIGN_UP",
+        "CONTACT_US",
+        "DOWNLOAD",
+        "GET_OFFER",
+        "BOOK_NOW",
+        "ORDER_NOW",
+        "SUBSCRIBE",
+        "APPLY_NOW"
+      ],
+      "def": "LEARN_MORE",
+      "width": 120
+    },
+    {
+      "key": "landing_page_url",
+      "header": "Landing Page URL",
+      "level": "ad",
+      "type": "text",
+      "width": 240,
+      "note": "Required. Full http(s) URL."
+    },
+    {
+      "key": "page_id",
+      "header": "Page ID",
+      "level": "ad",
+      "type": "id",
+      "width": 150,
+      "note": "Facebook Page the ad runs as. Falls back to the default Page ID in \"Configure API Credentials\"."
+    },
+    {
+      "key": "instagram_account_id",
+      "header": "Instagram Account ID",
+      "level": "ad",
+      "type": "id",
+      "width": 170,
+      "note": "Optional Instagram account ID (sent as instagram_user_id, which replaced instagram_actor_id). Blank = Page-backed Instagram identity / default from configuration."
+    },
+    {
+      "key": "campaign_id",
+      "header": "Campaign ID",
+      "level": "system",
+      "type": "id",
+      "width": 160,
+      "note": "Written by the script after Meta returns the campaign ID. Do not edit."
+    },
+    {
+      "key": "adset_id",
+      "header": "Ad Set ID",
+      "level": "system",
+      "type": "id",
+      "width": 160,
+      "note": "Written by the script."
+    },
+    {
+      "key": "media_id",
+      "header": "Image Hash / Video ID",
+      "level": "system",
+      "type": "id",
+      "width": 200,
+      "note": "Image hash or video ID returned by Meta. Cleared automatically when you change the Image URL, Video URL or Creative Type of a launched row, so the new file is uploaded on the next launch."
+    },
+    {
+      "key": "creative_id",
+      "header": "Creative ID",
+      "level": "system",
+      "type": "id",
+      "width": 160,
+      "note": "Written by the script."
+    },
+    {
+      "key": "ad_id",
+      "header": "Ad ID",
+      "level": "system",
+      "type": "id",
+      "width": 160,
+      "note": "Written by the script."
+    },
+    {
+      "key": "row_status",
+      "header": "Status",
+      "level": "system",
+      "type": "text",
+      "options": [
+        "DRAFT",
+        "READY TO LAUNCH",
+        "PROCESSING",
+        "LAUNCHED",
+        "UPDATE PENDING",
+        "ERROR",
+        "NEEDS REVIEW"
+      ],
+      "def": "DRAFT",
+      "width": 140,
+      "note": "DRAFT → (Validate) → READY TO LAUNCH → (Launch) → PROCESSING → LAUNCHED. ERROR = see Error Log column. NEEDS REVIEW = outcome of a create call is uncertain; check Ads Manager. UPDATE PENDING = a launched row was edited; Launch again to apply the changes to Meta."
+    },
+    {
+      "key": "error_log",
+      "header": "Error Log",
+      "level": "system",
+      "type": "text",
+      "width": 320,
+      "note": "Latest validation / API error for this row. Full history in the \"Error Log\" sheet."
+    },
+    {
+      "key": "meta_verification",
+      "header": "Meta Verification",
+      "level": "system",
+      "type": "text",
+      "width": 300,
+      "note": "Read back from Meta after launch: effective_status of campaign / ad set / ad. Creation ≠ delivery: PAUSED or IN_PROCESS objects are not spending."
+    },
+    {
+      "key": "last_updated",
+      "header": "Last Updated",
+      "level": "system",
+      "type": "text",
+      "width": 160
+    },
+    {
+      "key": "request_id",
+      "header": "Launch Request ID",
+      "level": "system",
+      "type": "id",
+      "width": 290,
+      "note": "Stable unique ID for this row (idempotency key). Assigned automatically. Do not copy between rows."
+    }
+  ],
+  "statusColors": {
+    "DRAFT": {
+      "bg": "#e0e0e0",
+      "fg": "#424242"
+    },
+    "READY TO LAUNCH": {
+      "bg": "#cfe2ff",
+      "fg": "#0b3d91"
+    },
+    "PROCESSING": {
+      "bg": "#fff3c4",
+      "fg": "#7a5b00"
+    },
+    "LAUNCHED": {
+      "bg": "#c8e6c9",
+      "fg": "#1b5e20"
+    },
+    "UPDATE PENDING": {
+      "bg": "#e1d5f5",
+      "fg": "#4a148c"
+    },
+    "ERROR": {
+      "bg": "#f8d0d0",
+      "fg": "#8b0000"
+    },
+    "NEEDS REVIEW": {
+      "bg": "#ffe0b2",
+      "fg": "#8a4b00"
+    }
+  },
+  "sample": [
+    {
+      "campaign_name": "SAMPLE – Immunity Boost Campaign",
+      "objective": "OUTCOME_SALES",
+      "special_ad_categories": "NONE",
+      "buying_type": "AUCTION",
+      "campaign_status": "PAUSED",
+      "campaign_budget_type": "DAILY",
+      "campaign_daily_budget": 1000,
+      "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+      "adset_name": "Mumbai Health Audience",
+      "adset_status": "PAUSED",
+      "optimization_goal": "OFFSITE_CONVERSIONS",
+      "billing_event": "IMPRESSIONS",
+      "conversion_event": "PURCHASE",
+      "start_date": "2026-12-04 09:00",
+      "end_date": "2027-01-03 23:00",
+      "age_min": 22,
+      "age_max": 45,
+      "gender": "ALL",
+      "locations": "city:Mumbai, IN",
+      "interests": "Health & Wellness",
+      "placements": "AUTOMATIC",
+      "advantage_audience": "OFF",
+      "cta_type": "SHOP_NOW",
+      "landing_page_url": "https://example.com/products",
+      "row_status": "DRAFT",
+      "ad_name": "Immunity Booster Image Ad",
+      "ad_status": "PAUSED",
+      "creative_type": "IMAGE",
+      "image_url": "https://picsum.photos/id/292/1080/1080.jpg",
+      "primary_text": "Support your daily wellness routine with our immunity essentials. [SAMPLE AD]",
+      "headline": "Discover Your Wellness Range",
+      "description": "Explore our health and wellness products."
+    },
+    {
+      "campaign_name": "SAMPLE – Immunity Boost Campaign",
+      "objective": "OUTCOME_SALES",
+      "special_ad_categories": "NONE",
+      "buying_type": "AUCTION",
+      "campaign_status": "PAUSED",
+      "campaign_budget_type": "DAILY",
+      "campaign_daily_budget": 1000,
+      "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+      "adset_name": "Mumbai Health Audience",
+      "adset_status": "PAUSED",
+      "optimization_goal": "OFFSITE_CONVERSIONS",
+      "billing_event": "IMPRESSIONS",
+      "conversion_event": "PURCHASE",
+      "start_date": "2026-12-04 09:00",
+      "end_date": "2027-01-03 23:00",
+      "age_min": 22,
+      "age_max": 45,
+      "gender": "ALL",
+      "locations": "city:Mumbai, IN",
+      "interests": "Health & Wellness",
+      "placements": "AUTOMATIC",
+      "advantage_audience": "OFF",
+      "cta_type": "SHOP_NOW",
+      "landing_page_url": "https://example.com/products",
+      "row_status": "DRAFT",
+      "ad_name": "Immunity Booster Video Ad",
+      "ad_status": "PAUSED",
+      "creative_type": "VIDEO",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "primary_text": "A healthier routine starts with small daily habits. [SAMPLE AD]",
+      "headline": "Wellness, Every Day",
+      "description": "Placeholder video — replace with your own."
+    },
+    {
+      "campaign_name": "SAMPLE – Daily Wellness Traffic",
+      "objective": "OUTCOME_TRAFFIC",
+      "special_ad_categories": "NONE",
+      "buying_type": "AUCTION",
+      "campaign_status": "PAUSED",
+      "campaign_budget_type": "NONE",
+      "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+      "optimization_goal": "LINK_CLICKS",
+      "billing_event": "IMPRESSIONS",
+      "start_date": "2026-12-04 09:00",
+      "end_date": "2027-01-03 23:00",
+      "gender": "ALL",
+      "advantage_audience": "OFF",
+      "row_status": "DRAFT",
+      "adset_name": "Bengaluru Fitness Enthusiasts",
+      "adset_status": "PAUSED",
+      "adset_budget_type": "DAILY",
+      "adset_daily_budget": 500,
+      "age_min": 21,
+      "age_max": 40,
+      "locations": "city:Bengaluru, IN",
+      "interests": "Fitness & Yoga",
+      "placements": "facebook_feed, instagram_feed, instagram_stories",
+      "ad_name": "Fitness Fuel – Protein Image Ad",
+      "ad_status": "PAUSED",
+      "creative_type": "IMAGE",
+      "image_url": "https://picsum.photos/id/1080/1080/1080.jpg",
+      "primary_text": "Fuel your workouts with clean, plant-based protein. [SAMPLE AD]",
+      "headline": "Clean Protein for Active Days",
+      "description": "Free shipping on your first order.",
+      "cta_type": "LEARN_MORE",
+      "landing_page_url": "https://example.com/protein"
+    },
+    {
+      "campaign_name": "SAMPLE – Daily Wellness Traffic",
+      "objective": "OUTCOME_TRAFFIC",
+      "special_ad_categories": "NONE",
+      "buying_type": "AUCTION",
+      "campaign_status": "PAUSED",
+      "campaign_budget_type": "NONE",
+      "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+      "optimization_goal": "LINK_CLICKS",
+      "billing_event": "IMPRESSIONS",
+      "start_date": "2026-12-04 09:00",
+      "end_date": "2027-01-03 23:00",
+      "gender": "ALL",
+      "advantage_audience": "OFF",
+      "row_status": "DRAFT",
+      "adset_name": "Bengaluru Fitness Enthusiasts",
+      "adset_status": "PAUSED",
+      "adset_budget_type": "DAILY",
+      "adset_daily_budget": 500,
+      "age_min": 21,
+      "age_max": 40,
+      "locations": "city:Bengaluru, IN",
+      "interests": "Fitness & Yoga",
+      "placements": "facebook_feed, instagram_feed, instagram_stories",
+      "ad_name": "Fitness Fuel – Yoga Image Ad",
+      "ad_status": "PAUSED",
+      "creative_type": "IMAGE",
+      "image_url": "https://picsum.photos/id/1012/1080/1350.jpg",
+      "primary_text": "Recover better after every yoga session. [SAMPLE AD]",
+      "headline": "Recovery, Naturally",
+      "description": "Ayurvedic recovery blends.",
+      "cta_type": "SHOP_NOW",
+      "landing_page_url": "https://example.com/recovery"
+    },
+    {
+      "campaign_name": "SAMPLE – Daily Wellness Traffic",
+      "objective": "OUTCOME_TRAFFIC",
+      "special_ad_categories": "NONE",
+      "buying_type": "AUCTION",
+      "campaign_status": "PAUSED",
+      "campaign_budget_type": "NONE",
+      "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+      "optimization_goal": "LINK_CLICKS",
+      "billing_event": "IMPRESSIONS",
+      "start_date": "2026-12-04 09:00",
+      "end_date": "2027-01-03 23:00",
+      "gender": "ALL",
+      "advantage_audience": "OFF",
+      "row_status": "DRAFT",
+      "adset_name": "Delhi NCR Nutrition Seekers",
+      "adset_status": "PAUSED",
+      "adset_budget_type": "DAILY",
+      "adset_daily_budget": 500,
+      "age_min": 25,
+      "age_max": 55,
+      "locations": "city:New Delhi, IN; city:Gurgaon, IN",
+      "interests": "Nutrition Seekers",
+      "placements": "AUTOMATIC",
+      "ad_name": "Nutrition Starter Kit Ad",
+      "ad_status": "PAUSED",
+      "creative_type": "IMAGE",
+      "image_url": "https://picsum.photos/id/1060/1080/1080.jpg",
+      "primary_text": "Everything you need to start eating better, in one box. [SAMPLE AD]",
+      "headline": "Your Nutrition Starter Kit",
+      "description": "Curated by nutritionists.",
+      "cta_type": "GET_OFFER",
+      "landing_page_url": "https://example.com/starter-kit"
+    },
+    {
+      "campaign_name": "SAMPLE – Validation Demo (incomplete)",
+      "objective": "OUTCOME_TRAFFIC",
+      "campaign_budget_type": "NONE",
+      "adset_name": "Incomplete Ad Set",
+      "adset_budget_type": "DAILY",
+      "adset_daily_budget": 0,
+      "optimization_goal": "LINK_CLICKS",
+      "start_date": "2026-12-13 09:00",
+      "end_date": "2026-12-08 09:00",
+      "age_min": 18,
+      "age_max": 65,
+      "locations": "city:Pune, IN",
+      "ad_name": "Incomplete Ad",
+      "creative_type": "IMAGE",
+      "primary_text": "This row is intentionally incomplete to demonstrate validation.",
+      "cta_type": "SHOP_NOW",
+      "landing_page_url": "not-a-valid-url",
+      "row_status": "DRAFT"
+    }
+  ],
+  "errorHeaders": [
+    "Timestamp",
+    "Run ID",
+    "Request ID",
+    "Row",
+    "Campaign Name",
+    "Ad Set Name",
+    "Ad Name",
+    "Operation",
+    "Error Code",
+    "Error Message",
+    "API Response",
+    "Suggested Resolution"
+  ],
+  "executionHeaders": [
+    "Timestamp",
+    "Run ID",
+    "Action",
+    "Triggered By",
+    "Rows Targeted",
+    "Campaigns Created",
+    "Ad Sets Created",
+    "Ads Created",
+    "Reused Objects",
+    "Errors",
+    "Needs Review",
+    "Result",
+    "Duration (s)",
+    "API Version",
+    "Ad Account"
+  ],
+  "targetingHeaders": [
+    "Looked Up At",
+    "Row",
+    "Ad Set",
+    "Type",
+    "Input",
+    "Resolved ID / Key",
+    "Resolved Name",
+    "Match",
+    "Audience Size (lower)",
+    "Alternatives"
+  ],
+  "registryHeaders": [
+    "Entity Key",
+    "Type",
+    "Meta ID",
+    "Name",
+    "Parent ID",
+    "Created At",
+    "Run ID"
+  ],
+  "instructions": [
+    [
+      "1. Configure credentials",
+      [
+        "🚀 Meta Campaign Automation → Configure API Credentials.",
+        "Paste a Meta access token with ads_management (System User token recommended), your Ad Account ID (with or without \"act_\"), and optionally a default Facebook Page ID, Instagram account ID and Pixel ID.",
+        "The token is stored in your private User Properties — never in a cell, log or alert. Other editors must save their own token.",
+        "Run 🚀 → Test Meta API Connection: it checks the token, permissions, ad account status/currency and the default Page."
+      ]
+    ],
+    [
+      "2. Add campaign data",
+      [
+        "One row = one ad. Rows with the same Campaign Name form one campaign; rows with the same Campaign Name + Ad Set Name form one ad set.",
+        "Campaign columns (dark navy headers) and ad set columns (blue headers) must be identical on every row of the same campaign / ad set — the validator flags any difference.",
+        "Budgets: either a campaign budget (Campaign Budget Type = DAILY/LIFETIME) OR ad set budgets (Campaign Budget Type = NONE + Ad Set Budget Type). Amounts are in the ad account currency, major units (1000 = ₹1,000).",
+        "Grey columns on the right (IDs, Status, Error Log, Meta Verification, Last Updated, Launch Request ID) are written by the script. Do not edit them, and do not copy them into new rows.",
+        "Use 🚀 → Load Sample Data to see a complete example (clearly marked SAMPLE)."
+      ]
+    ],
+    [
+      "3. Dropdowns & notes",
+      [
+        "Enum columns (objective, statuses, budget types, optimization goal, billing event, gender, creative type, CTA…) are dropdowns with the exact values Meta expects.",
+        "Hover over any header to read what the column expects (e.g. Locations: \"IN; city:Mumbai, IN\", Placements: \"AUTOMATIC\" or \"facebook_feed, instagram_stories\").",
+        "Interests and locations are names that are looked up in Meta's Targeting Search API. 🚀 → Look Up Targeting (Selected Rows) shows exactly which IDs they resolve to."
+      ]
+    ],
+    [
+      "4. Validate",
+      [
+        "🚀 → Validate All Rows (or Validate Selected Rows). Every problem in every row is reported at once.",
+        "Valid rows become READY TO LAUNCH (blue); invalid rows become ERROR (red) with the reasons in the \"Error Log\" column and in the \"Error Log\" sheet.",
+        "Editing a row after validation sets it back to DRAFT so it is checked again."
+      ]
+    ],
+    [
+      "5. Launch",
+      [
+        "🚀 → Launch All Ready Campaigns (all READY TO LAUNCH rows) or Launch Selected Rows.",
+        "A confirmation shows how many campaigns, ad sets and ads will be created. Objects are created PAUSED unless you chose ACTIVE, which requires a second confirmation.",
+        "IDs are written into the row the moment Meta returns them. Rows end as LAUNCHED, ERROR or NEEDS REVIEW.",
+        "Launching twice is safe: existing IDs (row, sibling rows, _Registry sheet) are reused; nothing is created twice. Large batches pause before the 6-minute limit and resume automatically."
+      ]
+    ],
+    [
+      "4b. Interest groups (Interests dropdown)",
+      [
+        "Open the \"Interest Groups\" sheet. Each row is one group: a name (column A) and its Meta interests separated by commas (column B), e.g. Fitness & Yoga → Physical fitness, Yoga.",
+        "On the Campaigns sheet, pick the group in the Interests dropdown. At validation / launch the group is replaced by its interests, which are resolved with Meta’s interest search (see Targeting Lookup).",
+        "New groups appear in the dropdown immediately. You can still type interest names or IDs separated by \";\" (Sheets marks them with a small warning, which is fine).",
+        "Editing a group marks the launched rows that use it UPDATE PENDING; launch again to update their ad set targeting in Meta."
+      ]
+    ],
+    [
+      "5b. Change something that is already launched",
+      [
+        "Edit the row (budget, status, name, dates, targeting, text, headline, link, CTA, image or video). The row turns UPDATE PENDING. Edit every row of the campaign / ad set for campaign- or ad-set-level fields.",
+        "Run Launch All Ready Campaigns (or select the rows → Launch Selected Rows). The script reads the live objects from Meta, shows exactly what will change, and updates the SAME campaign / ad set / ad — no new row and no duplicate.",
+        "Ad text, headline, link, CTA or media: Meta creatives cannot be edited, so a new creative is created and the existing ad is switched to it (the ad is reviewed again). Changing the Image / Video URL uploads the new file.",
+        "Meta does not allow these after launch: objective, special ad categories, budget type (daily ↔ lifetime, campaign ↔ ad set budget), optimization goal, billing event, Pixel / conversion event. Such rows become ERROR and nothing is sent; put the value back, or use a new campaign / ad set name and clear its ID cells to create a new one."
+      ]
+    ],
+    [
+      "6. Logs",
+      [
+        "Error Log sheet: every validation and API error with the Meta error code, the API response and a suggested fix.",
+        "Execution Log sheet: one line per run (what was created, reused, failed). 🚀 → View Execution Logs opens it.",
+        "Targeting Lookup sheet: how every interest / location name was resolved.",
+        "🚀 → Reset Failed Rows sets ERROR / NEEDS REVIEW rows back to DRAFT (IDs are kept, so already-created parents are reused)."
+      ]
+    ],
+    [
+      "7. Verify in Meta Ads Manager",
+      [
+        "Open https://adsmanager.facebook.com/ and select the same ad account. Search for the campaign name or paste the Campaign ID from the sheet.",
+        "The ad sets and ads appear under the campaign with the same IDs. 🚀 → Verify Launched Objects reads their status back from Meta into \"Meta Verification\".",
+        "Created ≠ delivering: PAUSED objects never spend; ACTIVE ads go through Meta review (IN_PROCESS / PENDING_REVIEW) before delivery and need a valid payment method."
+      ]
+    ]
+  ],
+  "sheets": {
+    "CAMPAIGNS": "Campaigns",
+    "ERROR_LOG": "Error Log",
+    "EXECUTION_LOG": "Execution Log",
+    "DASHBOARD": "Dashboard",
+    "INSTRUCTIONS": "Instructions",
+    "TARGETING": "Targeting Lookup",
+    "INTEREST_GROUPS": "Interest Groups",
+    "REGISTRY": "_Registry"
+  },
+  "version": "1.0.0",
+  "apiVersion": "v27.0",
+  "generatedAt": "2026-12-03 16:22"
+}
